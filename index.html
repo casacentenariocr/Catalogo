@@ -108,7 +108,7 @@ button,input{font:inherit}
 .product-photo img{display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;object-position:center center;padding:0;position:relative;z-index:1;flex:0 1 auto}
 .photo-placeholder{width:100%;height:100%;display:grid;place-items:center;background:#fff;color:#9c845a}
 .photo-placeholder span{font-size:54px;opacity:.8}
-.product-tag{position:absolute;z-index:2;top:12px;left:12px;background:#b82d24;color:white;padding:5px 9px;border-radius:20px;font-size:10px;font-weight:bold}
+.product-tag{position:absolute;z-index:2;top:12px;left:12px;background:linear-gradient(135deg,#d5b36a,#f0d99e);color:#173c2b;padding:6px 10px;border-radius:6px;font-size:10px;font-weight:800;letter-spacing:.35px;box-shadow:0 2px 8px #0002}
 .product-tag.new{background:#245b3e}
 .favorite{position:absolute;z-index:3;right:11px;top:9px;border:0;background:#fffdf0d9;border-radius:50%;width:29px;height:29px;color:#79582a;font-size:17px}
 .product-info{padding:14px 15px 16px;display:flex;flex-direction:column;flex:1}
@@ -373,7 +373,7 @@ button,input{font:inherit}
   <div class="hero-copy">
    <div class="eyebrow">Una selección para descubrir</div>
    <h1>El placer de elegir algo <em>especial.</em></h1>
-   <p>Vinos, rones, whisky, tequilas, ginebras y más. Una selección de productos nacionales e internacionales para cada ocasión.</p>
+   <p>Vinos, rones, whiskies, tequilas, ginebras y más. Una selección de productos nacionales e internacionales para cada ocasión.</p>
    <a class="gold-button" href="#catalogo" onclick="showAllProducts()">Explorar catálogo <span>➜</span></a>
    <a class="register-hero" href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=postLiBNq0SCmkFgdY8RNpHiAC7kLQJImeZ45uGPz2xUNUZJUTNHTUdHNTlSS05FTjIxMjlLUk4xMC4u&origin=QRCode" target="_blank" rel="noopener">Regístrate como cliente ↗</a>
   </div>
@@ -435,7 +435,7 @@ button,input{font:inherit}
    <div class="institution-title"><img class="institution-logo" src="logo-casa-centenario.png" alt="Logo Casa Centenario"><p>Vinos, licores y experiencias para disfrutar</p></div>
    <div class="institution-copy">
     <p>En Casa Centenario nos apasiona acercarte al mundo de los vinos y licores, reuniendo una selección de productos nacionales e internacionales para todos los gustos y ocasiones.</p>
-    <p>Descubre vinos de reconocidas regiones vitivinícolas, rones, whiskys, tequilas, ginebras, vodkas, espumantes y una amplia variedad de licores.</p>
+    <p>Descubre vinos de reconocidas regiones vitivinícolas, rones, whiskies, tequilas, ginebras, vodkas, espumantes y una amplia variedad de licores.</p>
     <p>Queremos que cada elección sea una experiencia. Por eso, ponemos a tu disposición información sobre las marcas, sus orígenes, variedades, procesos de elaboración, notas de cata y recomendaciones para disfrutar cada bebida.</p>
     <p>Ya sea para compartir un momento especial, encontrar el regalo ideal o descubrir nuevos sabores, en Casa Centenario encontrarás inspiración y una selección pensada para disfrutar.</p>
     <strong>Casa Centenario: descubre, conoce y disfruta.</strong>
@@ -482,11 +482,16 @@ backToTopButton?.addEventListener('click',()=>window.scrollTo({top:0,behavior:'s
 updateBackToTop();
 </script>
 <script>
+// CONFIGURACIÓN DE CAMPAÑAS: activar solo cuando exista una campaña vigente.
+// Para futuras campañas cambia modoCampana a true; al terminar, vuelve a false.
+window.CASA_CENTENARIO_CONFIG = window.CASA_CENTENARIO_CONFIG || { modoCampana: false };
+const MODO_CAMPANA = window.CASA_CENTENARIO_CONFIG.modoCampana === true;
+
 // =====================================================
 // MENSAJE DE LA CINTA: cambia únicamente el texto entre comillas.
 // No elimines las comillas ni el punto y coma.
 // =====================================================
-const MENSAJE_CINTA = "🖤🥃 ¡Llegó el Black Weekend de Casa Centenario! Del 26 al 29 de noviembre disfruta de precios especiales y promociones exclusivas por tiempo limitado. ⏳precios promocionales serán válidos únicamente durante los cuatro días del evento.";
+const MENSAJE_CINTA = "Los precios mostrados son exclusivos para compras realizadas únicamente en nuestra tienda física."
 
 document.getElementById("mensaje-cinta-1").textContent = MENSAJE_CINTA;
 document.getElementById("mensaje-cinta-2").textContent = MENSAJE_CINTA;
@@ -605,7 +610,7 @@ function renderProducts(){
   const active=p.activo===true;
   const esVino= /^vinos?\b/i.test(String(p.categoria||'')) || ['vino','espumante','sangria','sangría'].includes(String(p.tipoBebida||'').toLocaleLowerCase('es')) || ['espumante','sangria','sangría'].includes(String(p.categoria||'').toLocaleLowerCase('es'));
   const featuredOk=allProductsMode||!!q||currentCategory!=='Todos'||!!currentTerms||offersOnly||p.destacado;
-  return active&&featuredOk&&(!wineOnly||esVino)&&(currentCategory==='Todos'||p.categoria===currentCategory)&&(!currentTerms||currentTerms.some(t=>haystack.includes(t)))&&(!offersOnly||isProductOffer(p))&&haystack.includes(q);
+  return active&&featuredOk&&(!wineOnly||esVino)&&(currentCategory==='Todos'||p.categoria===currentCategory)&&(!currentTerms||currentTerms.some(t=>haystack.includes(t)))&&(!offersOnly||(MODO_CAMPANA&&isProductOffer(p)))&&haystack.includes(q);
  });
  // Si todavía no se ha marcado ningún destacado en Excel, mostrar una selección provisional de 10.
  if(!allProductsMode&&!q&&currentCategory==='Todos'&&!currentTerms&&!offersOnly){
@@ -619,17 +624,12 @@ function renderProducts(){
   const imageSrc=imageName?'imagenes/'+encodeURIComponent(imageName):'';
   const isOffer=isProductOffer(p);
   const pct=isOffer?Math.round(Number(p.descuento)*100):0;
-  const hasBlackFriday=Number.isFinite(Number(p.precioBlackFriday))&&Number(p.precioBlackFriday)>0;
-  const regularPrice=Number.isFinite(Number(p.precioRegular))&&Number(p.precioRegular)>0?Number(p.precioRegular):Number(p.precio);
-  const blackFridayPrice=hasBlackFriday?Number(p.precioBlackFriday):NaN;
-  const bfSaving=hasBlackFriday&&regularPrice>blackFridayPrice?regularPrice-blackFridayPrice:0;
-  const bfMoney=value=>'₡'+Number(value).toLocaleString('de-DE',{maximumFractionDigits:0});
-  const price=hasBlackFriday
-   ?`<div class="price-row regular-price"><span class="price-label">Precio Regular:</span> <del>${bfMoney(regularPrice)}</del></div><div class="price-row black-friday-price"><span class="price-label">Precio Black Friday</span> <strong>${bfMoney(blackFridayPrice)}</strong></div>`
-   :(isOffer?`<del>${money(p.precio)}</del><span class="sale">${money(p.precioOferta)}</span>`:money(p.precio));
+  const price= MODO_CAMPANA && isOffer
+   ?`<del>${money(p.precio)}</del><span class="sale">${money(p.precioOferta)}</span><span class="saving">Ahorras ${money(Number(p.precio)-Number(p.precioOferta))}</span>`
+   :money(p.precio);
   const image=imageSrc?`<img src="${esc(imageSrc)}" alt="${esc(p.nombre)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">`:'';
   const placeholder=`<div class="photo-placeholder" style="display:${imageSrc?'none':'grid'}"><span>✧</span></div>`;
-  const badge=isOffer?`<span class="product-tag">Oferta · ${pct}%</span>`:(p.notaCatalogo&&/nuevo|novedad/i.test(p.notaCatalogo)?'<span class="product-tag new">Novedad</span>':'');
+  const badge=(MODO_CAMPANA&&isOffer)?`<span class="product-tag">🏷 DESCUENTO ${pct}%</span>`:(p.notaCatalogo&&/nuevo|novedad/i.test(p.notaCatalogo)?'<span class="product-tag new">Novedad</span>':'');
   return `<article class="product-card"><div class="product-photo">${badge}${image}${placeholder}</div><div class="product-info"><div class="product-origin">${esc(f.pais||p.categoria||'Casa Centenario')}</div><h3>${esc(p.nombre)}</h3><div class="product-meta">${esc(f.tipo||p.subtipo||p.tipoBebida||'')}</div><div class="price-line">${price}</div><div class="card-actions"><button class="green-button" onclick="openProduct('${esc(p.codigo)}')">Ver detalles ›</button></div></div></article>`;
  }).join(''):'<div class="empty-message">No encontramos productos con esos criterios. Prueba con otra búsqueda o categoría.</div>';
 }
@@ -652,13 +652,9 @@ function openProduct(code){
  const fields=[['País de origen',f.pais],['Región / denominación',f.region],['Variedad / composición',f.composicion],['Elaboración / añejamiento',f.elaboracion],['Color',f.color],['Aroma / nariz',f.aroma],['Sabor / boca',f.sabor],['Graduación alcohólica',f.alcohol],['Maridaje / servicio',f.maridaje]].map(([k,v])=>[k,cleanFichaVisible(v)]).filter(x=>x[1]&& !/^no especificad[oa]/i.test(String(x[1])));
  const isOffer=isProductOffer(p);
  const pct=isOffer?Math.round(Number(p.descuento)*100):0;
- const hasBlackFriday=Number.isFinite(Number(p.precioBlackFriday))&&Number(p.precioBlackFriday)>0;
- const regularPrice=Number.isFinite(Number(p.precioRegular))&&Number(p.precioRegular)>0?Number(p.precioRegular):Number(p.precio);
- const blackFridayPrice=hasBlackFriday?Number(p.precioBlackFriday):NaN;
- const bfSaving=hasBlackFriday&&regularPrice>blackFridayPrice?regularPrice-blackFridayPrice:0;
- const price=hasBlackFriday
-  ?(bfSaving>0?`<del>${money(regularPrice)}</del> <b style="color:#bd2e25">${money(blackFridayPrice)}</b> <b style="color:#267047">(Ahorras ${money(bfSaving)})</b>`:`<b style="color:#bd2e25">${money(blackFridayPrice)}</b>`)
-  :(isOffer?`<del>${money(p.precio)}</del> ${money(p.precioOferta)} <b style="color:#b82d24">(-${pct}%)</b>`:money(p.precio));
+ const price=(MODO_CAMPANA&&isOffer)
+  ?`<del>${money(p.precio)}</del> <b style="color:#bd2e25">${money(p.precioOferta)}</b> <b style="color:#267047">(Ahorras ${money(Number(p.precio)-Number(p.precioOferta))})</b>`
+  :money(p.precio);
  const specs=fields.length?`<div class="spec-grid">${fields.map(x=>`<div class="spec"><b>${esc(x[0])}</b>${esc(x[1])}</div>`).join('')}</div>`:`<p class="sin-ficha">${esc(MENSAJE_SIN_FICHA)}</p>`;
  const msg=encodeURIComponent(`Hola, quisiera consultar por ${p.nombre} (código ${p.codigo}).`);
  const recommendations='';
