@@ -484,7 +484,7 @@ updateBackToTop();
 <script>
 // CONFIGURACIÓN DE CAMPAÑAS: activar solo cuando exista una campaña vigente.
 // Para futuras campañas cambia modoCampana a true; al terminar, vuelve a false.
-window.CASA_CENTENARIO_CONFIG = window.CASA_CENTENARIO_CONFIG || { modoCampana: false };
+window.CASA_CENTENARIO_CONFIG = window.CASA_CENTENARIO_CONFIG || { modoCampana: true };
 const MODO_CAMPANA = window.CASA_CENTENARIO_CONFIG.modoCampana === true;
 
 // =====================================================
@@ -625,7 +625,7 @@ function renderProducts(){
   const isOffer=isProductOffer(p);
   const pct=isOffer?Math.round(Number(p.descuento)*100):0;
   const price= MODO_CAMPANA && isOffer
-   ?`<del>${money(p.precio)}</del><span class="sale">${money(p.precioOferta)}</span><span class="saving">Ahorras ${money(Number(p.precio)-Number(p.precioOferta))}</span>`
+   ?`<del>${money(p.precio)}</del><span class="sale">${money(p.precioOferta)}</span><span class="saving">Ahorras ${money(Number(p.precio)-Number(p.precioOferta))} · ${pct}% de descuento</span>`
    :money(p.precio);
   const image=imageSrc?`<img src="${esc(imageSrc)}" alt="${esc(p.nombre)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">`:'';
   const placeholder=`<div class="photo-placeholder" style="display:${imageSrc?'none':'grid'}"><span>✧</span></div>`;
@@ -653,7 +653,7 @@ function openProduct(code){
  const isOffer=isProductOffer(p);
  const pct=isOffer?Math.round(Number(p.descuento)*100):0;
  const price=(MODO_CAMPANA&&isOffer)
-  ?`<del>${money(p.precio)}</del> <b style="color:#bd2e25">${money(p.precioOferta)}</b> <b style="color:#267047">(Ahorras ${money(Number(p.precio)-Number(p.precioOferta))})</b>`
+  ?`<del>${money(p.precio)}</del> <b style="color:#a77a27">${money(p.precioOferta)}</b> <b style="color:#267047">(DESCUENTO ${pct}% · Ahorras ${money(Number(p.precio)-Number(p.precioOferta))})</b>`
   :money(p.precio);
  const specs=fields.length?`<div class="spec-grid">${fields.map(x=>`<div class="spec"><b>${esc(x[0])}</b>${esc(x[1])}</div>`).join('')}</div>`:`<p class="sin-ficha">${esc(MENSAJE_SIN_FICHA)}</p>`;
  const msg=encodeURIComponent(`Hola, quisiera consultar por ${p.nombre} (código ${p.codigo}).`);
