@@ -1519,7 +1519,7 @@ window.PRODUCTOS = [
   {
     "codigo": "PTO00281",
     "producto": "Centenario Rum Cafe 12/750 Ml",
-    "precio": 12840,
+    "precio": 8500,
     "descuento": 0,
     "precioOferta": "",
     "enOferta": false,
@@ -5200,7 +5200,7 @@ window.PRODUCTOS = [
   {
     "codigo": "PTO00569",
     "producto": "Absolut 1L + Expresso Martini Glass Colored Stick C/6",
-    "precio": 16000,
+    "precio": 11000,
     "descuento": 0,
     "precioOferta": "",
     "enOferta": false,
@@ -7141,7 +7141,7 @@ window.PRODUCTOS = [
     "categoria": "Vinos Españoles",
     "resena": "Vino Reserva de perfil más evolucionado, con equilibrio entre fruta y notas procedentes de la crianza.",
     "imagen": "PTO00194.jpg",
-    "activo": "Sí",
+    "activo": "No",
     "estadoImagen": "Precio exclusivo en tienda física",
     "fuente": "",
     "tipoBebida": "Vino",
